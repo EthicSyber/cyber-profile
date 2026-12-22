@@ -2,6 +2,23 @@
 
 ## [Unreleased]
 
+## [0.7.1] - 2026-12-22
+
+### Added
+
+- A banner of AgentX1009 across the top of her story on the Music page.
+
+### Changed
+
+- Her story now goes by her callsign, AgentX1009, instead of "Agent X 1". Album titles on Suno stay as they are.
+
+## [0.7.0] - 2026-12-22
+
+### Added
+
+- Agent X 1 has her own look on the Music page: black like her combat gear, white like her trench coat, a red star by her name, and orange-to-red plasma glow on borders, lines and buttons, like her smart glasses and pistol. The rest of the site stays blue and black.
+- Stories in `music.json` can carry a `theme` (checked for contrast) and an optional `banner` picture.
+
 ## [0.6.3] - 2026-12-22
 
 ### Changed

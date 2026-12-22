@@ -306,3 +306,54 @@ cite { font-style: italic; color: var(--blue-bright); }
 }
 .album__text { flex: 1; min-width: 14rem; }
 .album__place { margin: 0 0 0.4rem; font-family: var(--mono); font-size: 0.85rem; color: var(--blue); }
+
+/* A story with its own theme (AgentX1009: black gear, white coat, red star,
+   orange-to-red plasma). Colours come from music.json as CSS variables. */
+.series--themed {
+  --s-accent: #ff8a2a; --s-accent-2: #ff4040; --s-surface: #0b0a0c; --s-ink: #f4f1ec;
+  position: relative; overflow: hidden;
+  padding: 1.75rem clamp(1rem, 3vw, 2rem) 1.25rem;
+  border: 1px solid color-mix(in srgb, var(--s-accent-2) 45%, transparent);
+  border-radius: calc(var(--radius) + 4px);
+  background:
+    radial-gradient(ellipse at 100% 0%, color-mix(in srgb, var(--s-accent-2) 22%, transparent), transparent 55%),
+    radial-gradient(ellipse at 0% 100%, color-mix(in srgb, var(--s-accent) 12%, transparent), transparent 50%),
+    var(--s-surface);
+  box-shadow: 0 0 2rem color-mix(in srgb, var(--s-accent-2) 18%, transparent);
+}
+.series--themed .series__title { color: var(--s-ink); letter-spacing: 0.04em; }
+.series--themed .series__title::before { content: none; }
+.series__mark { font-size: 1.15em;
+  display: inline-block; margin-right: 0.5rem; color: var(--s-accent-2);
+  text-shadow: 0 0 0.6rem color-mix(in srgb, var(--s-accent-2) 70%, transparent);
+}
+.series__lens {
+  height: 3px; width: min(18rem, 60%); margin: 0.5rem 0 0.9rem; border-radius: 3px;
+  background: linear-gradient(90deg, var(--s-accent), var(--s-accent-2));
+  box-shadow: 0 0 0.8rem color-mix(in srgb, var(--s-accent) 60%, transparent);
+}
+.series__banner {
+  display: block; width: calc(100% + 2 * clamp(1rem, 3vw, 2rem)); max-width: none; height: auto; aspect-ratio: 1600 / 893;
+  margin: -1.75rem calc(-1 * clamp(1rem, 3vw, 2rem)) 1.25rem;
+  border-bottom: 1px solid color-mix(in srgb, var(--s-accent-2) 50%, transparent);
+}
+.series--themed .series__note { color: color-mix(in srgb, var(--s-ink) 70%, transparent); }
+.series--themed .album { background: color-mix(in srgb, var(--s-surface) 85%, #000); border-color: color-mix(in srgb, var(--s-accent) 25%, transparent); }
+.series--themed .album[open] { border-color: color-mix(in srgb, var(--s-accent) 60%, transparent); }
+.series--themed .album__summary::before { color: var(--s-accent); }
+.series--themed .album__title { color: var(--s-ink); }
+.series--themed .album__place { color: var(--s-accent); }
+.series--themed .album__note { color: color-mix(in srgb, var(--s-ink) 70%, transparent); }
+.series--themed .album__thumb { border-color: color-mix(in srgb, var(--s-accent) 40%, transparent); }
+.series--themed .album__cover {
+  border-color: color-mix(in srgb, var(--s-accent) 55%, transparent);
+  box-shadow: 0 0 1rem color-mix(in srgb, var(--s-accent-2) 40%, transparent);
+}
+.series--themed .chip { border-color: color-mix(in srgb, var(--s-accent) 35%, transparent); color: var(--s-ink); }
+.series--themed .chip:hover { border-color: var(--s-accent); color: var(--s-accent); }
+.series--themed .song { background: linear-gradient(180deg, color-mix(in srgb, var(--s-surface) 70%, #1a0f0a), var(--s-surface)); border-color: color-mix(in srgb, var(--s-accent-2) 25%, transparent); }
+.series--themed .song:hover, .series--themed .song:focus-within {
+  border-color: var(--s-accent); box-shadow: 0 0 1rem color-mix(in srgb, var(--s-accent) 35%, transparent);
+}
+.series--themed .song__title { color: var(--s-ink); }
+.series--themed :focus-visible { outline-color: var(--s-accent); }

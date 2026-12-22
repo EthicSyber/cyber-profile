@@ -1,4 +1,4 @@
-import "./shell.js?v=0.6.3";
+import "./shell.js?v=0.7.1";
 
 // Builds a player card per song from data/music.json. Each player is a
 // suno.com embed in a frame (the only other origin this site allows, on this
@@ -110,10 +110,35 @@ function albumBlock(album, open) {
   return details;
 }
 
-// A story told across albums, such as Agent X 1.
+const HEX = /^#[0-9a-f]{6}$/i;
+
+// A story can carry its own colours (set through the CSSOM, which the CSP
+// allows) and an optional banner image of its main character.
+function applySeriesTheme(section, theme) {
+  if (!theme) return;
+  for (const [key, prop] of [["accent", "--s-accent"], ["accent2", "--s-accent-2"], ["surface", "--s-surface"], ["ink", "--s-ink"]]) {
+    if (HEX.test(theme[key] ?? "")) section.style.setProperty(prop, theme[key]);
+  }
+  section.classList.add("series--themed");
+}
+
+// A story told across albums, such as AgentX1009.
 function seriesSection(series, isFirst) {
   const section = el("section", "series");
-  section.append(el("h2", "series__title", series.title));
+  applySeriesTheme(section, series.theme);
+  if (series.banner && /^assets\/music\/[a-z0-9-]+\.(jpg|png|webp)$/.test(series.banner.src)) {
+    const img = el("img", "series__banner");
+    img.src = series.banner.src;
+    img.alt = series.banner.alt;
+    img.width = 1600;
+    img.height = 893;
+    section.append(img);
+  }
+  const title = el("h2", "series__title");
+  if (series.theme) title.append(el("span", "series__mark", "\u2605"));
+  title.append(document.createTextNode(series.title));
+  section.append(title);
+  if (series.theme) section.append(el("div", "series__lens"));
   if (series.note) section.append(el("p", "series__note", series.note));
   (series.albums ?? []).forEach((album, i) => {
     const block = albumBlock(album, isFirst && i === 0);

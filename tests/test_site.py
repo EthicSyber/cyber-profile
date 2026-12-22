@@ -164,7 +164,18 @@ class TestMusic(unittest.TestCase):
 
     def albums(self):
         for series in self.data["series"]:
-            self.assertLessEqual(set(series), {"title", "note", "albums"})
+            self.assertLessEqual(set(series), {"title", "note", "theme", "banner", "albums"})
+            if "theme" in series:
+                theme = series["theme"]
+                self.assertEqual(set(theme), {"accent", "accent2", "surface", "ink"})
+                for colour in theme.values():
+                    self.assertRegex(colour, r"^#[0-9a-fA-F]{6}$")
+                for key in ("accent", "accent2", "ink"):
+                    self.assertGreaterEqual(contrast(theme[key], theme["surface"]), 4.5, f"{key} on surface")
+                self.assertGreaterEqual(contrast("#05060a", theme["accent"]), 4.5, "dark text on accent")
+            if "banner" in series:
+                self.assertEqual(set(series["banner"]), {"src", "alt"})
+                self.assertTrue((SITE / series["banner"]["src"]).is_file())
             self.assertTrue(series["title"].strip())
             yield from series["albums"]
 

@@ -3,16 +3,26 @@
   "profile": "https://suno.com/@coffeecipher",
   "series": [
     {
-      "title": "Agent X 1",
+      "title": "AgentX1009",
       "note": "A story I tell through music and lyrics, one mission per album.",
+      "theme": {
+        "accent": "#ff8a2a",
+        "accent2": "#ff4040",
+        "surface": "#0b0a0c",
+        "ink": "#f4f1ec"
+      },
+      "banner": {
+        "src": "assets/music/agent-x1-banner.jpg",
+        "alt": "AgentX1009: a white-haired agent in a white trench coat and orange smart glasses holds a glowing plasma pistol, beside an ID panel with a red star"
+      },
       "albums": [
         {
           "title": "AX1: The Water Kingdom",
           "place": "Her second mission, after Silent Step.",
-          "note": "Agent X 1's second mission: destroy the uncovered Leviathan Kingdom to set up a base of operations for Red Star.",
+          "note": "AgentX1009's second mission: destroy the uncovered Leviathan Kingdom to set up a base of operations for Red Star.",
           "cover": {
             "src": "assets/music/water-kingdom.jpg",
-            "alt": "Agent X 1 stands on a rocky shore before a dark castle with an \"Order Through Chaos\" banner, a serpent eye watching from the water"
+            "alt": "AgentX1009 stands on a rocky shore before a dark castle with an \"Order Through Chaos\" banner, a serpent eye watching from the water"
           },
           "url": "https://suno.com/album/cd5c36b1-2536-4ce5-8da0-ece7fefc9a26",
           "songs": [
@@ -61,10 +71,10 @@
         {
           "title": "AX1: Eagle Fire",
           "place": "Later in her story, when she works closely with the Black Eagle as she needs to flee Russia and Red Star.",
-          "note": "Agent X 1 hunts for the Industrial Eagle. Or is it hunting her?",
+          "note": "AgentX1009 hunts for the Industrial Eagle. Or is it hunting her?",
           "cover": {
             "src": "assets/music/eagle-fire.jpg",
-            "alt": "Agent X 1, a white-haired agent in a white coat, faces a burning black eagle on a city rooftop at night"
+            "alt": "AgentX1009, a white-haired agent in a white coat, faces a burning black eagle on a city rooftop at night"
           },
           "url": "https://suno.com/album/3a937d25-1842-4712-b891-9245ab36eebd",
           "songs": [
@@ -113,10 +123,10 @@
         {
           "title": "AX1: Blacksite Shadows",
           "place": "After Eagle Fire: an investigation into her organization and its work with the Dark Order.",
-          "note": "Agent X 1 uncovers the \"abandoned\" blacksite to investigate the Dark Order's return.",
+          "note": "AgentX1009 uncovers the \"abandoned\" blacksite to investigate the Dark Order's return.",
           "cover": {
             "src": "assets/music/blacksite-shadows.jpg",
-            "alt": "Agent X 1 beside a glowing red vial marked \"Experimental Dark Star\" outside a sealed R&D facility door"
+            "alt": "AgentX1009 beside a glowing red vial marked \"Experimental Dark Star\" outside a sealed R&D facility door"
           },
           "url": "https://suno.com/album/c9e7a7d3-decb-4aa2-8691-be159fcc0c8e",
           "songs": [
