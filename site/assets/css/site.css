@@ -305,3 +305,4 @@ cite { font-style: italic; color: var(--blue-bright); }
   border: 1px solid color-mix(in srgb, var(--blue) 40%, var(--line)); box-shadow: var(--glow);
 }
 .album__text { flex: 1; min-width: 14rem; }
+.album__place { margin: 0 0 0.4rem; font-family: var(--mono); font-size: 0.85rem; color: var(--blue); }

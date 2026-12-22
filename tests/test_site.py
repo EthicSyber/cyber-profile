@@ -176,7 +176,7 @@ class TestMusic(unittest.TestCase):
     def test_each_album(self):
         for album in self.albums():
             with self.subTest(album=album.get("title")):
-                self.assertLessEqual(set(album), {"title", "note", "cover", "url", "songs"})
+                self.assertLessEqual(set(album), {"title", "place", "note", "cover", "url", "songs"})
                 if "cover" in album:
                     self.assertEqual(set(album["cover"]), {"src", "alt"})
                     self.assertRegex(album["cover"]["src"], r"^assets/music/[a-z0-9-]+\.(jpg|png|webp)$")

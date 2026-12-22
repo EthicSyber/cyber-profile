@@ -1,4 +1,4 @@
-import "./shell.js?v=0.6.2";
+import "./shell.js?v=0.6.3";
 
 // Builds a player card per song from data/music.json. Each player is a
 // suno.com embed in a frame (the only other origin this site allows, on this
@@ -83,6 +83,7 @@ function albumBlock(album, open) {
     intro.append(img);
   }
   const text = el("div", "album__text");
+  if (album.place) text.append(el("p", "album__place", album.place));
   if (album.note) text.append(el("p", "album__note", album.note));
   const link = el("a", "chip", "Album on Suno");
   link.href = album.url;

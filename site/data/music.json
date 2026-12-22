@@ -7,58 +7,8 @@
       "note": "A story I tell through music and lyrics, one mission per album.",
       "albums": [
         {
-          "title": "AX1: Eagle Fire",
-          "note": "Agent X 1 hunts for the Industrial Eagle. Or is it hunting her?",
-          "cover": {
-            "src": "assets/music/eagle-fire.jpg",
-            "alt": "Agent X 1, a white-haired agent in a white coat, faces a burning black eagle on a city rooftop at night"
-          },
-          "url": "https://suno.com/album/3a937d25-1842-4712-b891-9245ab36eebd",
-          "songs": [
-            {
-              "title": "Ready...",
-              "url": "https://suno.com/song/03732151-f676-41b1-bed3-cc163580b7c6"
-            },
-            {
-              "title": "Quiet Curtain",
-              "url": "https://suno.com/song/36ee94c3-fc57-4112-949f-fc6d8248f203"
-            },
-            {
-              "title": "Guns & Silhouettes",
-              "url": "https://suno.com/song/7d32d167-b7e2-465b-a386-4cdb8319a919"
-            },
-            {
-              "title": "OP-IE (Industrial Eagle)",
-              "url": "https://suno.com/song/c43e0b39-521f-4fff-a302-2ca199aea48d"
-            },
-            {
-              "title": "Night Eagle, Dark Flight",
-              "url": "https://suno.com/song/020d3d66-e791-4e90-8b16-7a5b4eca9ac6"
-            },
-            {
-              "title": "OP-BE (Burning Ember)",
-              "url": "https://suno.com/song/e00278ee-b4d7-4934-9704-97c764b22575"
-            },
-            {
-              "title": "OP-DR (Dusty Record)",
-              "url": "https://suno.com/song/cdfb4675-c14e-4197-b72a-bfd261f2228e"
-            },
-            {
-              "title": "Silver Silence",
-              "url": "https://suno.com/song/53d86831-26f8-4448-b640-3d97cf53d48a"
-            },
-            {
-              "title": "OP-ES (Eagle Spectre)",
-              "url": "https://suno.com/song/204424a4-936d-4352-8034-a5c76998b6b2"
-            },
-            {
-              "title": "Eagle Fire (Орлиный огонь)",
-              "url": "https://suno.com/song/05e6ad75-3908-4b90-a6ed-949ab096c25a"
-            }
-          ]
-        },
-        {
           "title": "AX1: The Water Kingdom",
+          "place": "Her second mission, after Silent Step.",
           "note": "Agent X 1's second mission: destroy the uncovered Leviathan Kingdom to set up a base of operations for Red Star.",
           "cover": {
             "src": "assets/music/water-kingdom.jpg",
@@ -109,7 +59,60 @@
           ]
         },
         {
+          "title": "AX1: Eagle Fire",
+          "place": "Later in her story, when she works closely with the Black Eagle as she needs to flee Russia and Red Star.",
+          "note": "Agent X 1 hunts for the Industrial Eagle. Or is it hunting her?",
+          "cover": {
+            "src": "assets/music/eagle-fire.jpg",
+            "alt": "Agent X 1, a white-haired agent in a white coat, faces a burning black eagle on a city rooftop at night"
+          },
+          "url": "https://suno.com/album/3a937d25-1842-4712-b891-9245ab36eebd",
+          "songs": [
+            {
+              "title": "Ready...",
+              "url": "https://suno.com/song/03732151-f676-41b1-bed3-cc163580b7c6"
+            },
+            {
+              "title": "Quiet Curtain",
+              "url": "https://suno.com/song/36ee94c3-fc57-4112-949f-fc6d8248f203"
+            },
+            {
+              "title": "Guns & Silhouettes",
+              "url": "https://suno.com/song/7d32d167-b7e2-465b-a386-4cdb8319a919"
+            },
+            {
+              "title": "OP-IE (Industrial Eagle)",
+              "url": "https://suno.com/song/c43e0b39-521f-4fff-a302-2ca199aea48d"
+            },
+            {
+              "title": "Night Eagle, Dark Flight",
+              "url": "https://suno.com/song/020d3d66-e791-4e90-8b16-7a5b4eca9ac6"
+            },
+            {
+              "title": "OP-BE (Burning Ember)",
+              "url": "https://suno.com/song/e00278ee-b4d7-4934-9704-97c764b22575"
+            },
+            {
+              "title": "OP-DR (Dusty Record)",
+              "url": "https://suno.com/song/cdfb4675-c14e-4197-b72a-bfd261f2228e"
+            },
+            {
+              "title": "Silver Silence",
+              "url": "https://suno.com/song/53d86831-26f8-4448-b640-3d97cf53d48a"
+            },
+            {
+              "title": "OP-ES (Eagle Spectre)",
+              "url": "https://suno.com/song/204424a4-936d-4352-8034-a5c76998b6b2"
+            },
+            {
+              "title": "Eagle Fire (Орлиный огонь)",
+              "url": "https://suno.com/song/05e6ad75-3908-4b90-a6ed-949ab096c25a"
+            }
+          ]
+        },
+        {
           "title": "AX1: Blacksite Shadows",
+          "place": "After Eagle Fire: an investigation into her organization and its work with the Dark Order.",
           "note": "Agent X 1 uncovers the \"abandoned\" blacksite to investigate the Dark Order's return.",
           "cover": {
             "src": "assets/music/blacksite-shadows.jpg",

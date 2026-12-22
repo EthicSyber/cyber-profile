@@ -2,6 +2,12 @@
 
 ## [Unreleased]
 
+## [0.6.3] - 2026-12-22
+
+### Changed
+
+- Agent X 1 albums are in story order: The Water Kingdom, Eagle Fire, then Blacksite Shadows, each with a line that places it in her story.
+
 ## [0.6.2] - 2026-12-22
 
 ### Fixed
