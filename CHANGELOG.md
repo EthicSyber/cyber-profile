@@ -2,6 +2,12 @@
 
 ## [Unreleased]
 
+## [0.7.2] - 2026-12-22
+
+### Added
+
+- Links to the books' site, The Raven and the Dove, from Legacy and My Story.
+
 ## [0.7.1] - 2026-12-22
 
 ### Added
