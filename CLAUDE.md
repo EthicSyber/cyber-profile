@@ -20,7 +20,7 @@ python3 -m http.server 8000 -d site       # preview (fetch needs a server; file:
 | `site/assets/js/shell.js` | shared page behaviour (menu toggle); every page loads it |
 | `site/assets/js/cards.js` | loads `data/projects.json` and builds cards with DOM calls |
 | `site/assets/js/home.js`, `projects.js` | one module per page that needs more than the shell |
-| `site/data/music.json` | Suno profile and songs (`https://suno.com/song/<id>`), format `cyber-profile.music/1` |
+| `site/data/music.json` | Suno profile, story series (each with albums of songs, `https://suno.com/song/<id>`) and single songs, format `cyber-profile.music/1` |
 | `site/data/projects.json` | every project card, format `cyber-profile.projects/1` |
 | `site/assets/projects/` | one banner image per project card |
 | `tests/test_site.py` | the site checks |

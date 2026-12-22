@@ -158,19 +158,30 @@ class TestMusic(unittest.TestCase):
         self.data = json.loads((SITE / "data" / "music.json").read_text(encoding="utf-8"))
 
     def test_format(self):
-        self.assertEqual(set(self.data), {"format", "profile", "albums", "songs"})
+        self.assertEqual(set(self.data), {"format", "profile", "series", "songs"})
         self.assertEqual(self.data["format"], "cyber-profile.music/1")
         self.assertRegex(self.data["profile"], r"^https://suno\.com/@[A-Za-z0-9_-]+$")
 
+    def albums(self):
+        for series in self.data["series"]:
+            self.assertLessEqual(set(series), {"title", "note", "albums"})
+            self.assertTrue(series["title"].strip())
+            yield from series["albums"]
+
     def all_songs(self):
-        for album in self.data["albums"]:
+        for album in self.albums():
             yield from album.get("songs", [])
         yield from self.data["songs"]
 
     def test_each_album(self):
-        for album in self.data["albums"]:
+        for album in self.albums():
             with self.subTest(album=album.get("title")):
-                self.assertLessEqual(set(album), {"title", "note", "url", "songs"})
+                self.assertLessEqual(set(album), {"title", "note", "cover", "url", "songs"})
+                if "cover" in album:
+                    self.assertEqual(set(album["cover"]), {"src", "alt"})
+                    self.assertRegex(album["cover"]["src"], r"^assets/music/[a-z0-9-]+\.(jpg|png|webp)$")
+                    self.assertTrue((SITE / album["cover"]["src"]).is_file(), album["cover"]["src"])
+                    self.assertTrue(album["cover"]["alt"].strip(), "cover needs alt text")
                 self.assertTrue({"title", "url"} <= set(album))
                 self.assertTrue(album["title"].strip())
                 self.assertRegex(album["url"], r"^https://suno\.com/[A-Za-z0-9@/_-]+$")

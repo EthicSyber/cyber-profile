@@ -48,26 +48,76 @@ function emptyState(profile) {
   return p;
 }
 
-// An album: a heading, an optional story line, a link to the album on Suno,
-// and a player per song from it.
-function albumSection(album) {
+// An album: a collapsible block with its title, an optional story line, a
+// link to the album on Suno, and a player per song. Players load only when
+// the album is opened, so a long page stays light.
+function albumBlock(album, open) {
   if (!/^https:\/\/suno\.com\/[A-Za-z0-9@/_-]+$/.test(album.url)) return null;
-  const section = el("section", "album");
-  const head = el("header", "album__head");
-  head.append(el("h2", "album__title", album.title));
+  const details = el("details", "album");
+  details.open = open;
+  const cover = album.cover && /^assets\/music\/[a-z0-9-]+\.(jpg|png|webp)$/.test(album.cover.src) ? album.cover : null;
+  const summary = el("summary", "album__summary");
+  if (cover) {
+    const thumb = el("img", "album__thumb");
+    thumb.src = cover.src;
+    thumb.alt = "";
+    thumb.width = 48;
+    thumb.height = 48;
+    thumb.loading = "lazy";
+    summary.append(thumb);
+  }
+  summary.append(el("span", "album__title", album.title));
+  const count = (album.songs ?? []).length;
+  if (count) summary.append(el("span", "album__count", `${count} songs`));
+  details.append(summary);
+
+  const inner = el("div", "album__inner");
+  const intro = el("div", "album__intro");
+  if (cover) {
+    const img = el("img", "album__cover");
+    img.src = cover.src;
+    img.alt = cover.alt;
+    img.width = 360;
+    img.height = 360;
+    img.loading = "lazy";
+    intro.append(img);
+  }
+  const text = el("div", "album__text");
+  if (album.note) text.append(el("p", "album__note", album.note));
   const link = el("a", "chip", "Album on Suno");
   link.href = album.url;
   link.rel = "noopener";
   link.setAttribute("aria-label", `${album.title}: album on Suno`);
-  head.append(link);
-  section.append(head);
-  if (album.note) section.append(el("p", "album__note", album.note));
-  const songs = (album.songs ?? []).map(songCard).filter(Boolean);
-  if (songs.length) {
-    const grid = el("div", "song-grid");
-    grid.append(...songs);
-    section.append(grid);
-  }
+  text.append(link);
+  intro.append(text);
+  inner.append(intro);
+  details.append(inner);
+
+  let built = false;
+  const build = () => {
+    if (built) return;
+    built = true;
+    const songs = (album.songs ?? []).map(songCard).filter(Boolean);
+    if (songs.length) {
+      const grid = el("div", "song-grid");
+      grid.append(...songs);
+      inner.append(grid);
+    }
+  };
+  if (open) build();
+  details.addEventListener("toggle", () => { if (details.open) build(); });
+  return details;
+}
+
+// A story told across albums, such as Agent X 1.
+function seriesSection(series, isFirst) {
+  const section = el("section", "series");
+  section.append(el("h2", "series__title", series.title));
+  if (series.note) section.append(el("p", "series__note", series.note));
+  (series.albums ?? []).forEach((album, i) => {
+    const block = albumBlock(album, isFirst && i === 0);
+    if (block) section.append(block);
+  });
   return section;
 }
 
@@ -81,12 +131,12 @@ if (grid) {
     })
     .then((data) => {
       if (data.format !== "cyber-profile.music/1") throw new Error("Songs file is not in the expected format");
-      const albums = (data.albums ?? []).map(albumSection).filter(Boolean);
+      const albums = (data.series ?? []).map((series, i) => seriesSection(series, i === 0));
       const singles = (data.songs ?? []).map(songCard).filter(Boolean);
       const parts = [...albums];
       if (singles.length) {
-        const section = el("section", "album");
-        if (albums.length) section.append(el("h2", "album__title", "Songs"));
+        const section = el("section", "series");
+        if (albums.length) section.append(el("h2", "series__title", "Songs"));
         const g = el("div", "song-grid");
         g.append(...singles);
         section.append(g);

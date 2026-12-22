@@ -2,6 +2,18 @@
 
 ## [Unreleased]
 
+## [0.6.1] - 2026-12-22
+
+### Changed
+
+- Music is grouped by story. Agent X 1 holds three albums, one per mission: Eagle Fire, The Water Kingdom and Blacksite Shadows.
+- Albums open and close. The first one starts open, and an album's players load only when it is opened.
+
+### Added
+
+- AX1: The Water Kingdom, with 10 songs.
+- Cover art for all three Agent X 1 albums, in `site/assets/music/`.
+
 ## [0.5.0] - 2026-12-22
 
 ### Added

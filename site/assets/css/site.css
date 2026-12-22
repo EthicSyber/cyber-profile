@@ -279,7 +279,29 @@ cite { font-style: italic; color: var(--blue-bright); }
 .song__body { display: flex; flex-direction: column; align-items: flex-start; gap: 0.5rem; padding: 1rem 1.25rem 1.2rem; }
 .song__title { margin: 0; font-size: 1.15rem; color: #fff; }
 .song__note { margin: 0; color: var(--muted); }
-[data-songs] { display: flex; flex-direction: column; gap: 2.5rem; }
-.album__head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem; margin-bottom: 0.5rem; }
-.album__title { margin: 0; font-size: 1.4rem; color: #fff; }
-.album__note { margin: 0 0 1rem; color: var(--muted); max-width: 44rem; }
+[data-songs] { display: flex; flex-direction: column; gap: 3rem; }
+.series__title { margin: 0 0 0.3rem; font-size: 1.6rem; color: #fff; }
+.series__title::before { content: "# "; color: var(--blue); }
+.series__note { margin: 0 0 1.25rem; color: var(--muted); max-width: 44rem; }
+.album { border: 1px solid var(--line); border-radius: var(--radius); background: var(--bg-raised); margin-bottom: 1rem; }
+.album[open] { border-color: color-mix(in srgb, var(--blue) 45%, var(--line)); }
+.album__summary {
+  display: flex; align-items: baseline; gap: 1rem; cursor: pointer; list-style: none;
+  padding: 1rem 1.25rem; font-family: var(--mono);
+}
+.album__summary::-webkit-details-marker { display: none; }
+.album__summary::before { content: "\25B8"; color: var(--blue); transition: transform 0.15s; }
+.album[open] > .album__summary::before { transform: rotate(90deg); }
+.album__title { font-size: 1.15rem; font-weight: 700; color: #fff; }
+.album__count { margin-left: auto; font-size: 0.82rem; color: var(--muted); }
+.album__inner { padding: 0 1.25rem 1.25rem; }
+.album__note { margin: 0 0 0.75rem; color: var(--muted); max-width: 44rem; }
+.album__inner .song-grid { margin-top: 1.25rem; }
+.album__thumb { width: 48px; height: 48px; border-radius: 6px; object-fit: cover; align-self: center; border: 1px solid var(--line); }
+.album__summary { align-items: center; }
+.album__intro { display: flex; flex-wrap: wrap; gap: 1.25rem; align-items: flex-start; }
+.album__cover {
+  width: 220px; height: auto; aspect-ratio: 1; border-radius: var(--radius);
+  border: 1px solid color-mix(in srgb, var(--blue) 40%, var(--line)); box-shadow: var(--glow);
+}
+.album__text { flex: 1; min-width: 14rem; }
