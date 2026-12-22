@@ -1,0 +1,225 @@
+"""Checks for the static site. Standard library only: run with `python3 -m unittest`."""
+
+import json
+import pathlib
+import re
+import unittest
+from html.parser import HTMLParser
+from urllib.parse import urlparse
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+SITE = ROOT / "site"
+
+CSP = ("default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; "
+       "font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'")
+
+# Page file -> the menu entry it marks with aria-current. Add new pages here.
+CURRENT = {
+    "index.html": "./",
+    "projects.html": "projects.html",
+    "story.html": "story.html",
+    "legacy.html": "legacy.html",
+}
+NO_MENU = {"404.html"}
+
+LINK_KINDS = {"github", "pypi", "crates", "website", "demo"}
+CATEGORIES = {"security", "systems", "tools", "learning"}
+PROJECT_KEYS = {"id", "name", "tagline", "mission", "language", "version", "category", "featured", "image", "theme", "links"}
+THEME_KEYS = {"accent", "accent2", "surface"}
+
+
+class Page(HTMLParser):
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.tags = []          # (tag, attrs dict)
+        self.inline_scripts = 0
+        self._in_script_without_src = False
+        self.nav_html = []
+        self._in_nav = False
+        self.current_links = []
+
+    def handle_starttag(self, tag, attrs):
+        a = dict(attrs)
+        self.tags.append((tag, a))
+        if tag == "script" and "src" not in a:
+            self._in_script_without_src = True
+        if tag == "nav" and a.get("id") == "site-nav":
+            self._in_nav = True
+        elif self._in_nav:
+            attrs_no_current = sorted((k, v) for k, v in attrs if k != "aria-current")
+            self.nav_html.append((tag, tuple(attrs_no_current)))
+            if tag == "a" and a.get("aria-current") == "page":
+                self.current_links.append(a.get("href"))
+
+    def handle_endtag(self, tag):
+        if tag == "script":
+            self._in_script_without_src = False
+        if tag == "nav":
+            self._in_nav = False
+
+    def handle_data(self, data):
+        if self._in_script_without_src and data.strip():
+            self.inline_scripts += 1
+        if self._in_nav and data.strip():
+            self.nav_html.append(("#text", data.strip()))
+
+
+def parse(path):
+    p = Page()
+    p.feed(path.read_text(encoding="utf-8"))
+    return p
+
+
+def pages():
+    return sorted(SITE.glob("*.html"))
+
+
+class TestPages(unittest.TestCase):
+    def test_every_page_is_listed(self):
+        names = {p.name for p in pages()}
+        self.assertEqual(names, set(CURRENT) | NO_MENU, "add new pages to CURRENT or NO_MENU")
+
+    def test_csp_on_every_page(self):
+        for path in pages():
+            with self.subTest(page=path.name):
+                metas = [a for t, a in parse(path).tags
+                         if t == "meta" and a.get("http-equiv") == "Content-Security-Policy"]
+                self.assertEqual(len(metas), 1)
+                self.assertEqual(metas[0].get("content"), CSP)
+
+    def test_no_inline_script_or_style(self):
+        for path in pages():
+            with self.subTest(page=path.name):
+                page = parse(path)
+                self.assertEqual(page.inline_scripts, 0, "inline <script>")
+                self.assertFalse([t for t, _ in page.tags if t == "style"], "<style> element")
+                self.assertFalse([t for t, a in page.tags if "style" in a], "style= attribute")
+                self.assertFalse([a for _, a in page.tags if any(k.startswith("on") for k in a)],
+                                 "inline event handler")
+
+    def test_assets_load_from_this_site_only(self):
+        for path in pages():
+            for tag, a in parse(path).tags:
+                for attr in ("src", "srcset") + (("href",) if tag == "link" else ()):
+                    if attr in a:
+                        with self.subTest(page=path.name, tag=tag, value=a[attr]):
+                            self.assertFalse(urlparse(a[attr]).netloc, "loads from another origin")
+
+    def test_one_menu_everywhere(self):
+        reference = None
+        for name, current in CURRENT.items():
+            with self.subTest(page=name):
+                page = parse(SITE / name)
+                self.assertTrue(page.nav_html, "missing <nav id=site-nav>")
+                self.assertEqual(page.current_links, [current], "aria-current must mark this page")
+                if reference is None:
+                    reference = page.nav_html
+                self.assertEqual(page.nav_html, reference, "menu differs from index.html")
+                toggles = [a for t, a in page.tags if t == "button" and "nav-toggle" in a.get("class", "")]
+                self.assertEqual(len(toggles), 1)
+                self.assertIn("hidden", toggles[0])
+
+    def test_local_links_resolve(self):
+        for path in pages():
+            for tag, a in parse(path).tags:
+                for attr in ("href", "src"):
+                    value = a.get(attr)
+                    if not value or value.startswith(("#", "mailto:")):
+                        continue
+                    url = urlparse(value)
+                    if url.scheme or url.netloc:
+                        continue
+                    target = url.path
+                    if path.name == "404.html":
+                        self.assertTrue(target.startswith("/cyber-profile/"), value)
+                        target = target[len("/cyber-profile/"):]
+                    with self.subTest(page=path.name, link=value):
+                        resolved = SITE / target
+                        if target in ("", "./") or target.endswith("/"):
+                            resolved = resolved / "index.html"
+                        self.assertTrue(resolved.is_file(), f"{value} does not exist")
+
+    def test_external_links_are_https(self):
+        for path in pages():
+            for tag, a in parse(path).tags:
+                href = a.get("href", "")
+                if tag == "a" and urlparse(href).scheme not in ("", "https"):
+                    self.fail(f"{path.name}: {href} is not https")
+
+
+class TestScripts(unittest.TestCase):
+    def test_no_innerhtml_or_eval(self):
+        for path in sorted((SITE / "assets" / "js").glob("*.js")):
+            text = path.read_text(encoding="utf-8")
+            with self.subTest(script=path.name):
+                for bad in ("innerHTML", "outerHTML", "insertAdjacentHTML", "eval(", "new Function"):
+                    self.assertNotIn(bad, text)
+
+
+def luminance(hex_colour):
+    def channel(c):
+        c = c / 255
+        return c / 12.92 if c <= 0.03928 else ((c + 0.055) / 1.055) ** 2.4
+    r, g, b = (int(hex_colour[i:i + 2], 16) for i in (1, 3, 5))
+    return 0.2126 * channel(r) + 0.7152 * channel(g) + 0.0722 * channel(b)
+
+
+def contrast(a, b):
+    hi, lo = sorted((luminance(a), luminance(b)), reverse=True)
+    return (hi + 0.05) / (lo + 0.05)
+
+
+class TestProjects(unittest.TestCase):
+    def setUp(self):
+        self.data = json.loads((SITE / "data" / "projects.json").read_text(encoding="utf-8"))
+
+    def test_format(self):
+        self.assertEqual(self.data["format"], "cyber-profile.projects/1")
+        self.assertEqual(set(self.data), {"format", "projects"})
+
+    def test_each_project(self):
+        ids = set()
+        for p in self.data["projects"]:
+            with self.subTest(project=p.get("id")):
+                self.assertEqual(set(p), PROJECT_KEYS, "unknown or missing keys")
+                self.assertRegex(p["id"], r"^[a-z0-9][a-z0-9-]*$")
+                self.assertNotIn(p["id"], ids, "duplicate id")
+                ids.add(p["id"])
+                for key in ("name", "tagline", "mission", "language", "version"):
+                    self.assertIsInstance(p[key], str)
+                    self.assertTrue(p[key].strip(), f"{key} is empty")
+                self.assertLessEqual(len(p["mission"]), 220, "mission is too long for a card")
+                self.assertIn(p["category"], CATEGORIES)
+                self.assertIsInstance(p["featured"], bool)
+                self.assertEqual(set(p["image"]), {"src", "alt"})
+                self.assertRegex(p["image"]["src"], r"^assets/projects/[a-z0-9-]+\.(jpg|png|webp|svg)$")
+                self.assertTrue((SITE / p["image"]["src"]).is_file(), p["image"]["src"])
+                self.assertTrue(p["image"]["alt"].strip(), "image needs alt text")
+                self.assertEqual(set(p["theme"]), THEME_KEYS)
+                for colour in p["theme"].values():
+                    self.assertRegex(colour, r"^#[0-9a-fA-F]{6}$")
+                self.assertTrue(p["links"], "needs at least one link")
+                kinds = [link["kind"] for link in p["links"]]
+                self.assertIn("github", kinds)
+                self.assertEqual(len(kinds), len(set(kinds)), "duplicate link kind")
+                for link in p["links"]:
+                    self.assertEqual(set(link), {"kind", "url"})
+                    self.assertIn(link["kind"], LINK_KINDS)
+                    self.assertTrue(re.match(r"^https://[^\s]+$", link["url"]), link["url"])
+
+    def test_theme_contrast(self):
+        # WCAG AA (4.5:1) for accent text on the card and dark button text on the accent.
+        for p in self.data["projects"]:
+            theme = p["theme"]
+            with self.subTest(project=p["id"]):
+                self.assertGreaterEqual(contrast(theme["accent"], theme["surface"]), 4.5, "accent on surface")
+                self.assertGreaterEqual(contrast(theme["accent2"], theme["surface"]), 4.5, "accent2 on surface")
+                self.assertGreaterEqual(contrast("#05060a", theme["accent"]), 4.5, "button text on accent")
+                self.assertGreaterEqual(contrast("#05060a", theme["accent2"]), 4.5, "button hover text")
+
+    def test_three_featured(self):
+        self.assertEqual(sum(p["featured"] for p in self.data["projects"]), 3)
+
+
+if __name__ == "__main__":
+    unittest.main()

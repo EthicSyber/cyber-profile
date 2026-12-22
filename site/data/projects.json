@@ -1,0 +1,141 @@
+{
+  "format": "cyber-profile.projects/1",
+  "projects": [
+    {
+      "id": "cindertrace",
+      "name": "cindertrace",
+      "tagline": "Follow the trace.",
+      "mission": "Write KQL threat hunts in Python, prove them against planted attacks in an offline lab, then run them on Azure Data Explorer, Defender XDR and Sentinel. No dependencies.",
+      "language": "Python",
+      "version": "0.1.1",
+      "category": "security",
+      "featured": true,
+      "image": {
+        "src": "assets/projects/cindertrace.jpg",
+        "alt": "cindertrace banner: the name in blue flame"
+      },
+      "theme": {
+        "accent": "#3aa8ff",
+        "accent2": "#9be3ff",
+        "surface": "#06101f"
+      },
+      "links": [
+        {
+          "kind": "github",
+          "url": "https://github.com/EthicSyber/cindertrace"
+        },
+        {
+          "kind": "pypi",
+          "url": "https://pypi.org/project/cindertrace/"
+        },
+        {
+          "kind": "website",
+          "url": "https://ethicsyber.github.io/cindertrace/"
+        },
+        {
+          "kind": "demo",
+          "url": "https://ethicsyber.github.io/cindertrace/play.html"
+        }
+      ]
+    },
+    {
+      "id": "embercell",
+      "name": "embercell",
+      "tagline": "An in-house hypervisor, every device written by hand.",
+      "mission": "A Type-2 hypervisor in Rust that runs ARM64 Linux guests on macOS through Hypervisor.framework, with in-house virtio devices fuzzed every step of the way.",
+      "language": "Rust",
+      "version": "0.2",
+      "category": "systems",
+      "featured": true,
+      "image": {
+        "src": "assets/projects/embercell.jpg",
+        "alt": "embercell logo: a glowing orange cube inside a steel hexagon"
+      },
+      "theme": {
+        "accent": "#ff8d01",
+        "accent2": "#ffc266",
+        "surface": "#11151b"
+      },
+      "links": [
+        {
+          "kind": "github",
+          "url": "https://github.com/EthicSyber/embercell"
+        },
+        {
+          "kind": "website",
+          "url": "https://ethicsyber.github.io/embercell/"
+        }
+      ]
+    },
+    {
+      "id": "sparkquill",
+      "name": "sparkquill",
+      "tagline": "Strike a spark, prove what you know.",
+      "mission": "A quiz builder and study terminal: a Python CLI plus a cyber-themed website with an Academy, a Terminal Lab, a SQL console and a quiz library.",
+      "language": "Python + web",
+      "version": "1.19.0",
+      "category": "learning",
+      "featured": true,
+      "image": {
+        "src": "assets/projects/sparkquill.jpg",
+        "alt": "SparkQuill banner: strike a spark, prove what you know"
+      },
+      "theme": {
+        "accent": "#00e5ff",
+        "accent2": "#ff2e97",
+        "surface": "#070b14"
+      },
+      "links": [
+        {
+          "kind": "github",
+          "url": "https://github.com/EthicSyber/sparkquill"
+        },
+        {
+          "kind": "pypi",
+          "url": "https://pypi.org/project/sparkquill/"
+        },
+        {
+          "kind": "website",
+          "url": "https://ethicsyber.github.io/sparkquill/"
+        }
+      ]
+    },
+    {
+      "id": "hearthglyph",
+      "name": "hearthglyph",
+      "tagline": "Make the terminal a place you want to stay a while.",
+      "mission": "A zero-dependency terminal toolkit for Python: flicker-free rendering, modern input, widgets, an app framework, a game engine and games.",
+      "language": "Python",
+      "version": "0.14.0",
+      "category": "tools",
+      "featured": false,
+      "image": {
+        "src": "assets/projects/hearthglyph.jpg",
+        "alt": "hearthglyph banner: Kindle the ember mascot between terminal brackets"
+      },
+      "theme": {
+        "accent": "#ff8c42",
+        "accent2": "#ffc58f",
+        "surface": "#15110f"
+      },
+      "links": [
+        {
+          "kind": "github",
+          "url": "https://github.com/EthicSyber/hearthglyph"
+        },
+        {
+          "kind": "pypi",
+          "url": "https://pypi.org/project/hearthglyph/"
+        },
+        {
+          "kind": "website",
+          "url": "https://ethicsyber.github.io/hearthglyph/"
+        },
+        {
+          "kind": "demo",
+          "url": "https://ethicsyber.github.io/hearthglyph/play.html"
+        }
+      ]
+    }
+  ]
+}
