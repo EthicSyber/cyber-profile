@@ -29,8 +29,9 @@ PAGE_CSP = {
 NO_MENU = {"404.html"}
 
 LINK_KINDS = {"github", "pypi", "crates", "website", "demo"}
-CATEGORIES = {"security", "systems", "tools", "learning"}
-PROJECT_KEYS = {"id", "name", "tagline", "mission", "language", "version", "category", "featured", "image", "theme", "links"}
+CATEGORIES = {"security", "systems", "tools", "learning", "writing"}
+PROJECT_KEYS = {"id", "name", "tagline", "mission", "language", "category", "featured", "image", "theme", "links"}
+OPTIONAL_PROJECT_KEYS = {"version"}
 THEME_KEYS = {"accent", "accent2", "surface"}
 
 
@@ -290,11 +291,12 @@ class TestProjects(unittest.TestCase):
         ids = set()
         for p in self.data["projects"]:
             with self.subTest(project=p.get("id")):
-                self.assertEqual(set(p), PROJECT_KEYS, "unknown or missing keys")
+                self.assertLessEqual(PROJECT_KEYS, set(p), "missing keys")
+                self.assertLessEqual(set(p), PROJECT_KEYS | OPTIONAL_PROJECT_KEYS, "unknown keys")
                 self.assertRegex(p["id"], r"^[a-z0-9][a-z0-9-]*$")
                 self.assertNotIn(p["id"], ids, "duplicate id")
                 ids.add(p["id"])
-                for key in ("name", "tagline", "mission", "language", "version"):
+                for key in ("name", "tagline", "mission", "language") + (("version",) if "version" in p else ()):
                     self.assertIsInstance(p[key], str)
                     self.assertTrue(p[key].strip(), f"{key} is empty")
                 self.assertLessEqual(len(p["mission"]), 220, "mission is too long for a card")

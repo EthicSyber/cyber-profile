@@ -14,6 +14,7 @@ const CATEGORY_LABELS = {
   systems: "Systems",
   tools: "Tools",
   learning: "Learning",
+  writing: "Writing",
 };
 
 export async function loadProjects(url = "data/projects.json") {
@@ -100,7 +101,7 @@ export function projectCard(p) {
 
   const meta = el("p", "card__meta");
   meta.append(el("span", "card__lang", p.language));
-  meta.append(el("span", "card__version", `v${p.version}`));
+  if (p.version) meta.append(el("span", "card__version", `v${p.version}`));
   body.append(meta);
 
   if (primaryHref) {

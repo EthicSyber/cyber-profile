@@ -2,6 +2,24 @@
 
 ## [Unreleased]
 
+## [0.7.7] - 2026-12-22
+
+### Added
+
+- A card on Projects for my author site, The Raven and the Dove, in the books' own black, white and grey, with a banner of the raven, the dove and both covers. It links the website and its GitHub repo. A new Writing filter holds it.
+- A lyrics credit on the Music page: I write the lyrics, including every AgentX1009 song.
+
+### Changed
+
+- `LICENSE` and the README name the song lyrics as written by me.
+- A project's `version` is now optional, since the books' site has none.
+
+## [0.7.6] - 2026-12-22
+
+### Changed
+
+- `LICENSE` and the README now claim my songs and recordings on Suno, made on a paid plan, to the fullest extent the law allows. Only Suno's player, service and trademarks are left to Suno.
+
 ## [0.7.5] - 2026-12-22
 
 ### Added

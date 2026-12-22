@@ -11,7 +11,7 @@ My home on the web: the projects I build, the story of how I got here, and the p
 | Page | What it holds |
 | --- | --- |
 | Home | Who I am, featured projects, and the way into the rest of the site |
-| Projects | Every project as a card with links to GitHub, PyPI and its website |
+| Projects | Every project as a card with links to GitHub, PyPI and its website, including my books' site |
 | My Story | My path, told in chapters, from growing up to today |
 | Music | My story albums and songs from Suno, with players, starting with AgentX1009 |
 | Professional Legacy | Career, education, certifications, writing and content |
@@ -35,6 +35,6 @@ To add music, edit `site/data/music.json`. Albums belong to a story series and k
 
 © 2026 Christopher Aaron Moore. All rights reserved. No license is granted. See [LICENSE](LICENSE) for the full terms.
 
-This covers everything in this repository: the code, the design, my story and other writing, song lyrics, album and character art, the AgentX1009 characters and story, and book text. None of it may be copied, reused, sold or used to train AI without my written permission. This repository is public so the site can be hosted; that does not make it open source.
+This covers everything in this repository: the code, the design, my story and other writing, the song lyrics (I wrote them all, including every AgentX1009 song), the songs and recordings I made on Suno (on a paid plan, claimed to the fullest extent the law allows), album and character art, the AgentX1009 characters and story, and book text. None of it may be copied, reused, sold or used to train AI without my written permission. This repository is public so the site can be hosted; that does not make it open source.
 
-Music played on the Music page is hosted by Suno, and Suno's player belongs to Suno.
+The songs are hosted on Suno. Suno's player, service and trademarks belong to Suno.

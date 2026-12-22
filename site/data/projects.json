@@ -136,6 +136,34 @@
           "url": "https://ethicsyber.github.io/hearthglyph/play.html"
         }
       ]
+    },
+    {
+      "id": "raven-dove",
+      "name": "The Raven and the Dove",
+      "tagline": "Poetry from the haunting thoughts of the mind to the gracious hope of God.",
+      "mission": "My author site for my two books of poetry, The Raven and the Dove (2020) and The Raven and the Dove 2 (2024), with where to get each one.",
+      "language": "HTML",
+      "category": "writing",
+      "featured": false,
+      "image": {
+        "src": "assets/projects/raven-dove.jpg",
+        "alt": "The Raven and the Dove banner: a black raven and a white dove in flight beside the covers of both books"
+      },
+      "theme": {
+        "accent": "#f4f2ef",
+        "accent2": "#d9d6d2",
+        "surface": "#1a1a1a"
+      },
+      "links": [
+        {
+          "kind": "github",
+          "url": "https://github.com/EthicSyber/raven-dove"
+        },
+        {
+          "kind": "website",
+          "url": "https://ethicsyber.github.io/raven-dove/"
+        }
+      ]
     }
   ]
 }
