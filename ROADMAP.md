@@ -1,9 +1,8 @@
 # Roadmap
 
-## 0.2: My Story and Legacy in my words
+## 0.2.x: finish Legacy
 
-- Write the three story chapters.
-- Fill in career timeline, certifications, writing and content.
+- A link to the books' site when it is up.
 
 ## 0.3: More projects
 

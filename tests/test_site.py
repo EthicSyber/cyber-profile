@@ -19,6 +19,12 @@ CURRENT = {
     "projects.html": "projects.html",
     "story.html": "story.html",
     "legacy.html": "legacy.html",
+    "music.html": "music.html",
+}
+
+# The one exception to "nothing from other origins": Suno players, on the Music page only.
+PAGE_CSP = {
+    "music.html": CSP.replace("connect-src 'self';", "connect-src 'self'; frame-src https://suno.com;"),
 }
 NO_MENU = {"404.html"}
 
@@ -85,7 +91,7 @@ class TestPages(unittest.TestCase):
                 metas = [a for t, a in parse(path).tags
                          if t == "meta" and a.get("http-equiv") == "Content-Security-Policy"]
                 self.assertEqual(len(metas), 1)
-                self.assertEqual(metas[0].get("content"), CSP)
+                self.assertEqual(metas[0].get("content"), PAGE_CSP.get(path.name, CSP))
 
     def test_no_inline_script_or_style(self):
         for path in pages():
@@ -145,6 +151,46 @@ class TestPages(unittest.TestCase):
                 href = a.get("href", "")
                 if tag == "a" and urlparse(href).scheme not in ("", "https"):
                     self.fail(f"{path.name}: {href} is not https")
+
+
+class TestMusic(unittest.TestCase):
+    def setUp(self):
+        self.data = json.loads((SITE / "data" / "music.json").read_text(encoding="utf-8"))
+
+    def test_format(self):
+        self.assertEqual(set(self.data), {"format", "profile", "albums", "songs"})
+        self.assertEqual(self.data["format"], "cyber-profile.music/1")
+        self.assertRegex(self.data["profile"], r"^https://suno\.com/@[A-Za-z0-9_-]+$")
+
+    def all_songs(self):
+        for album in self.data["albums"]:
+            yield from album.get("songs", [])
+        yield from self.data["songs"]
+
+    def test_each_album(self):
+        for album in self.data["albums"]:
+            with self.subTest(album=album.get("title")):
+                self.assertLessEqual(set(album), {"title", "note", "url", "songs"})
+                self.assertTrue({"title", "url"} <= set(album))
+                self.assertTrue(album["title"].strip())
+                self.assertRegex(album["url"], r"^https://suno\.com/[A-Za-z0-9@/_-]+$")
+
+    def test_each_song(self):
+        ids = set()
+        for song in self.all_songs():
+            with self.subTest(song=song.get("title")):
+                self.assertLessEqual(set(song), {"title", "note", "url"})
+                self.assertTrue({"title", "url"} <= set(song))
+                self.assertTrue(song["title"].strip())
+                self.assertRegex(song["url"], r"^https://suno\.com/song/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/?$")
+                self.assertNotIn(song["url"], ids, "duplicate song")
+                ids.add(song["url"])
+
+    def test_only_music_page_frames_suno(self):
+        for path in sorted((SITE / "assets" / "js").glob("*.js")):
+            if path.name != "music.js":
+                with self.subTest(script=path.name):
+                    self.assertNotIn("iframe", path.read_text(encoding="utf-8"))
 
 
 class TestScripts(unittest.TestCase):

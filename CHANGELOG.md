@@ -2,6 +2,77 @@
 
 ## [Unreleased]
 
+## [0.5.0] - 2026-12-22
+
+### Added
+
+- Music page, in the menu after My Story: my two Suno albums, AX1: Eagle Fire and AX1: Blacksite Shadows, with a player for each song and links to the albums and my Suno profile. Songs and albums live in `site/data/music.json`.
+- Tests for the music file, and a check that only the Music page builds players.
+
+### Changed
+
+- The Music page may embed players from suno.com (`frame-src https://suno.com`). It is the only exception to loading nothing from other sites.
+
+## [0.4.1] - 2026-12-22
+
+### Changed
+
+- The hard years run from 2013 to 2022, and end as a new chapter begins.
+- New wording for the Faith chapter.
+- Growing up and Faith are one short chapter.
+- My Story closes with Chapter 4, Still writing: my projects today and my music on Suno.
+- Content on Legacy: my music on Suno as Coffee-Cipher, linked to my Suno profile.
+- Both IT and Networking degrees name DeVry University.
+- The Raven and the Dove (2020) and The Raven and the Dove 2 (2024) have descriptions on Legacy and mentions in My Story.
+- Shorter, more private Looking back chapters: the same themes and lessons, with less personal detail.
+
+## [0.3.1] - 2026-12-22
+
+### Fixed
+
+- My Story and Legacy no longer say I earned two certifications in 2020: I didn't pass those exams then, but I earned my associate and bachelor's degrees in IT and Networking.
+
+### Added
+
+- Associate degree in IT and Networking under Education.
+
+## [0.3.0] - 2026-12-22
+
+### Changed
+
+- My Story opens in 2019 with the start of my career in technology, then looks back at growing up, faith and the hard years.
+
+### Added
+
+- The Raven and the Dove 2 under Writing.
+
+## [0.2.4] - 2026-12-22
+
+### Added
+
+- Certifications: SecurityX, Security+, CEH, CHFI and PCAP.
+- Education: master's from Western Governors University and bachelor's from DeVry University.
+
+## [0.2.3] - 2026-12-22
+
+### Changed
+
+- Career timeline names each sector: federal civilian, federal contracting, and education.
+
+## [0.2.1] - 2026-12-22
+
+### Changed
+
+- Career and story describe the kind of work and the industry instead of naming employers.
+- Career timeline has exact dates, and my current role as a Cyber Infrastructure Specialist.
+
+## [0.2.0] - 2026-12-22
+
+### Added
+
+- My Story in four chapters, in my own words: growing up, faith, the hard years, and into technology.
+- Professional Legacy: a career timeline from 2019 to today, education, and my book of poems, The Raven and the Dove.
+
 ## [0.1.2] - 2026-12-22
 
 ### Changed

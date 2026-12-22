@@ -1,0 +1,101 @@
+{
+  "format": "cyber-profile.music/1",
+  "profile": "https://suno.com/@coffeecipher",
+  "albums": [
+    {
+      "title": "AX1: Eagle Fire",
+      "note": "Agent X 1 hunts for the Industrial Eagle. Or is it hunting her?",
+      "url": "https://suno.com/album/3a937d25-1842-4712-b891-9245ab36eebd",
+      "songs": [
+        {
+          "title": "Ready...",
+          "url": "https://suno.com/song/03732151-f676-41b1-bed3-cc163580b7c6"
+        },
+        {
+          "title": "Quiet Curtain",
+          "url": "https://suno.com/song/36ee94c3-fc57-4112-949f-fc6d8248f203"
+        },
+        {
+          "title": "Guns & Silhouettes",
+          "url": "https://suno.com/song/7d32d167-b7e2-465b-a386-4cdb8319a919"
+        },
+        {
+          "title": "OP-IE (Industrial Eagle)",
+          "url": "https://suno.com/song/c43e0b39-521f-4fff-a302-2ca199aea48d"
+        },
+        {
+          "title": "Night Eagle, Dark Flight",
+          "url": "https://suno.com/song/020d3d66-e791-4e90-8b16-7a5b4eca9ac6"
+        },
+        {
+          "title": "OP-BE (Burning Ember)",
+          "url": "https://suno.com/song/e00278ee-b4d7-4934-9704-97c764b22575"
+        },
+        {
+          "title": "OP-DR (Dusty Record)",
+          "url": "https://suno.com/song/cdfb4675-c14e-4197-b72a-bfd261f2228e"
+        },
+        {
+          "title": "Silver Silence",
+          "url": "https://suno.com/song/53d86831-26f8-4448-b640-3d97cf53d48a"
+        },
+        {
+          "title": "OP-ES (Eagle Spectre)",
+          "url": "https://suno.com/song/204424a4-936d-4352-8034-a5c76998b6b2"
+        },
+        {
+          "title": "Eagle Fire (Орлиный огонь)",
+          "url": "https://suno.com/song/05e6ad75-3908-4b90-a6ed-949ab096c25a"
+        }
+      ]
+    },
+    {
+      "title": "AX1: Blacksite Shadows",
+      "note": "Agent X 1 uncovers the \"abandoned\" blacksite to investigate the Dark Order's return.",
+      "url": "https://suno.com/album/c9e7a7d3-decb-4aa2-8691-be159fcc0c8e",
+      "songs": [
+        {
+          "title": "Dark Elixir",
+          "url": "https://suno.com/song/dfef1228-4005-402c-a47e-42c1b353d7de"
+        },
+        {
+          "title": "OP-V (Операция: Флакон)",
+          "url": "https://suno.com/song/1f1f3509-dda3-4906-a085-939cf17efc97"
+        },
+        {
+          "title": "Протокол активации Шодан (Shodan Activation Protocol)",
+          "url": "https://suno.com/song/bbcfb1b1-a92a-4651-ae1f-10f72271abc4"
+        },
+        {
+          "title": "OP-UC (Операция: Неустойчивый Коктейль)",
+          "url": "https://suno.com/song/1428dcf2-691d-4598-bd1a-a3eeddbcb0c9"
+        },
+        {
+          "title": "Стеклянные Врата",
+          "url": "https://suno.com/song/eab6f278-e8f2-463f-9afd-39f6fa12ee9e"
+        },
+        {
+          "title": "Фантом в пустоте",
+          "url": "https://suno.com/song/64305353-ddd0-4ee2-ab7b-98a90aa1d982"
+        },
+        {
+          "title": "треснувшее стекло",
+          "url": "https://suno.com/song/0ef8db85-f112-4bec-a395-169d1c7d63b8"
+        },
+        {
+          "title": "OP-AL (Abyss Lock)",
+          "url": "https://suno.com/song/693803a3-5c29-4564-8532-37be0c694c05"
+        },
+        {
+          "title": "Призрачный покой",
+          "url": "https://suno.com/song/83224908-bce3-4ef3-8a2f-8fff9ca5672c"
+        },
+        {
+          "title": "OP-ES (Европейские тени)",
+          "url": "https://suno.com/song/5854d8e8-ec7b-4809-bc61-3ff8e0db91be"
+        }
+      ]
+    }
+  ],
+  "songs": []
+}
