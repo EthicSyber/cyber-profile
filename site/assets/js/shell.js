@@ -1,7 +1,7 @@
 // Shared page behaviour: the small-screen menu toggle.
 // Every page loads this module, directly or through its page module.
 
-const SMALL = window.matchMedia("(max-width: 720px)");
+const SMALL = window.matchMedia("(max-width: 900px)");
 
 export function initNav() {
   const toggle = document.querySelector(".nav-toggle");

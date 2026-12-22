@@ -125,6 +125,21 @@ class TestPages(unittest.TestCase):
                 self.assertEqual(len(toggles), 1)
                 self.assertIn("hidden", toggles[0])
 
+    def test_copyright_in_every_footer(self):
+        notice = "\u00a9 2026 Christopher Aaron Moore. All rights reserved."
+        for path in pages():
+            with self.subTest(page=path.name):
+                text = path.read_text(encoding="utf-8")
+                footer = text[text.find("<footer"):text.find("</footer>")]
+                self.assertIn(notice, footer)
+
+    def test_menu_breakpoint_matches(self):
+        import re
+        css = re.findall(r"@media \(max-width: (\d+)px\)", (SITE / "assets/css/site.css").read_text(encoding="utf-8"))
+        js = re.findall(r"max-width: (\d+)px", (SITE / "assets/js/shell.js").read_text(encoding="utf-8"))
+        self.assertEqual(len(js), 1)
+        self.assertIn(js[0], css, "shell.js and site.css must fold the menu at the same width")
+
     def test_local_links_resolve(self):
         for path in pages():
             for tag, a in parse(path).tags:

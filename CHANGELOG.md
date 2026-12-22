@@ -2,6 +2,33 @@
 
 ## [Unreleased]
 
+## [0.7.5] - 2026-12-22
+
+### Added
+
+- A Books item in the menu on every page, with a book icon, that opens my books' site.
+
+### Changed
+
+- The menu folds into the Menu button on screens up to 900px wide (was 720px), so the longer menu never crowds the header. A check keeps the stylesheet and script folding at the same width.
+
+## [0.7.4] - 2026-12-22
+
+### Added
+
+- A `LICENSE` file that reserves all rights and grants no license. Nobody may copy, change, share, sell or train AI on the code, story, AgentX1009 characters, lyrics, art or book text without written permission. The README points to it.
+
+## [0.7.3] - 2026-12-22
+
+### Added
+
+- My copyright in every page footer: © 2026 Christopher Aaron Moore. All rights reserved. A check makes sure every page keeps it.
+- A Copyright section in the README. All rights are reserved on the code, design, story, lyrics, art and book text.
+
+### Changed
+
+- The README, ROADMAP and CLAUDE.md now describe the site as it is: the Music page, AgentX1009, and the books' site.
+
 ## [0.7.2] - 2026-12-22
 
 ### Added

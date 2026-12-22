@@ -90,7 +90,7 @@ h1, h2, h3 { font-family: var(--mono); line-height: 1.2; letter-spacing: 0.01em;
 .nav-toggle__bars::before { position: absolute; top: -5px; }
 .nav-toggle__bars::after { position: absolute; top: 5px; }
 
-@media (max-width: 720px) {
+@media (max-width: 900px) {
   .site-header { flex-wrap: wrap; }
   .site-nav { display: none; width: 100%; }
   .site-nav.is-open { display: block; }
@@ -233,6 +233,7 @@ main:focus { outline: none; }
 }
 .site-footer__line { margin: 0; }
 .site-footer__links { display: flex; gap: 1rem; list-style: none; margin: 0; padding: 0; }
+.site-footer__copy { flex-basis: 100%; margin: 0; font-size: 0.8rem; }
 
 .not-found { padding-top: 6rem; }
 
