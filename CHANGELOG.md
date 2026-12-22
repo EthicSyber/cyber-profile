@@ -2,6 +2,12 @@
 
 ## [Unreleased]
 
+## [0.6.2] - 2026-12-22
+
+### Fixed
+
+- Music players could be missing after an update, because a browser kept the old script with the new song list. Every script and stylesheet link now carries the release version (`?v=0.6.2`), so each release loads fresh files. A test checks that the version matches this changelog.
+
 ## [0.6.1] - 2026-12-22
 
 ### Changed

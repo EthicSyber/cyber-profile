@@ -39,4 +39,4 @@ python3 -m http.server 8000 -d site       # preview (fetch needs a server; file:
 
 **No runtime dependencies.** Tests use the Python standard library only. Ask before adding any tool or vendored file.
 
-**Changelog.** Every change gets a line under `[Unreleased]` in `CHANGELOG.md`.
+**Changelog and versions.** Every change gets a line in `CHANGELOG.md`. Each release bumps `?v=<version>` on every script, stylesheet and module import to the newest changelog version (tested), so browsers never mix old and new files.

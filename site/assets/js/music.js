@@ -1,4 +1,4 @@
-import "./shell.js";
+import "./shell.js?v=0.6.2";
 
 // Builds a player card per song from data/music.json. Each player is a
 // suno.com embed in a frame (the only other origin this site allows, on this
@@ -131,7 +131,9 @@ if (grid) {
     })
     .then((data) => {
       if (data.format !== "cyber-profile.music/1") throw new Error("Songs file is not in the expected format");
-      const albums = (data.series ?? []).map((series, i) => seriesSection(series, i === 0));
+      // Older files listed albums without a series; show those as one group.
+      const seriesList = data.series ?? (data.albums ? [{ title: "Albums", albums: data.albums }] : []);
+      const albums = seriesList.map((series, i) => seriesSection(series, i === 0));
       const singles = (data.songs ?? []).map(songCard).filter(Boolean);
       const parts = [...albums];
       if (singles.length) {

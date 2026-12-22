@@ -204,6 +204,32 @@ class TestMusic(unittest.TestCase):
                     self.assertNotIn("iframe", path.read_text(encoding="utf-8"))
 
 
+def latest_version():
+    m = re.search(r"^## \[(\d+\.\d+\.\d+)\]", (ROOT / "CHANGELOG.md").read_text(encoding="utf-8"), re.M)
+    return m.group(1)
+
+
+class TestCacheBusting(unittest.TestCase):
+    """Browsers and GitHub Pages cache scripts and styles. Every reference carries
+    ?v=<latest CHANGELOG version> so a release never pairs a new page with an old script."""
+
+    def test_pages_reference_current_version(self):
+        version = latest_version()
+        for path in pages():
+            for tag, a in parse(path).tags:
+                ref = a.get("src") if tag == "script" else a.get("href") if tag == "link" and a.get("rel") == "stylesheet" else None
+                if ref:
+                    with self.subTest(page=path.name, ref=ref):
+                        self.assertTrue(ref.endswith(f"?v={version}"), f"expected ?v={version}")
+
+    def test_imports_reference_current_version(self):
+        version = latest_version()
+        for path in sorted((SITE / "assets" / "js").glob("*.js")):
+            for spec in re.findall(r'(?:from|import)\s+"(\./[^"]+)"', path.read_text(encoding="utf-8")):
+                with self.subTest(script=path.name, spec=spec):
+                    self.assertTrue(spec.endswith(f"?v={version}"), f"expected ?v={version}")
+
+
 class TestScripts(unittest.TestCase):
     def test_no_innerhtml_or_eval(self):
         for path in sorted((SITE / "assets" / "js").glob("*.js")):
