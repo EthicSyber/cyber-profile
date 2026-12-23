@@ -3,6 +3,8 @@ name: Deploy to GitHub Pages
 on:
   push:
     branches: [main]
+  schedule:
+    - cron: "17 6 * * *"   # daily, so project card versions stay current
   workflow_dispatch:
 
 permissions:
@@ -22,6 +24,10 @@ jobs:
       - uses: actions/setup-python@v7
         with:
           python-version: "3.13"
+      # Latest version of each project for its card. A failed lookup keeps the
+      # version already in projects.json, so this never blocks publishing.
+      - run: python tools/update_versions.py
+        continue-on-error: true
       # Never publish a broken site: every check must pass first.
       - run: python -m unittest -v
       - uses: actions/configure-pages@v6

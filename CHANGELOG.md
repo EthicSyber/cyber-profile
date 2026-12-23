@@ -2,6 +2,23 @@
 
 ## [Unreleased]
 
+## [0.8.0] - 2026-12-23
+
+### Added
+
+- Project card versions update themselves. Each time the site publishes, on every push and once a day, it looks up each project's latest version: PyPI first, then crates.io, then the first version in the repo's `CHANGELOG.md`. If a lookup fails, the card keeps its last version and the site still publishes. Visitors' browsers still contact no other sites.
+- Checks for the version lookup that run offline, including a failed lookup.
+
+### Changed
+
+- sparkquill shows v1.19.42 and hearthglyph v0.15.0, their current releases on PyPI.
+
+## [0.7.8] - 2026-12-23
+
+### Changed
+
+- The GitHub item in the menu shows only its icon on wide screens. Screen readers still hear "GitHub", and hovering shows it too. In the folded phone menu the name shows beside the icon.
+
 ## [0.7.7] - 2026-12-22
 
 ### Added

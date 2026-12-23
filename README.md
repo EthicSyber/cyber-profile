@@ -27,7 +27,7 @@ python3 -m unittest -v                     # the pre-push check (same as CI)
 python3 -m http.server 8000 -d site        # preview at http://localhost:8000
 ```
 
-To add a project, add an entry to `site/data/projects.json`. The cards on Home and Projects are built from it.
+To add a project, add an entry to `site/data/projects.json`. The cards on Home and Projects are built from it. Version numbers update themselves: each time the site publishes (on every push and once a day), `tools/update_versions.py` looks up each project's latest version on PyPI, crates.io or its repo's `CHANGELOG.md`.
 
 To add music, edit `site/data/music.json`. Albums belong to a story series and keep their place in the story; cover art goes in `site/assets/music/`.
 

@@ -77,6 +77,16 @@ h1, h2, h3 { font-family: var(--mono); line-height: 1.2; letter-spacing: 0.01em;
 .site-nav a:hover { color: var(--blue-bright); background: var(--bg-raised); }
 .site-nav a[aria-current="page"] { color: var(--blue); box-shadow: inset 0 -2px 0 var(--blue); }
 .site-nav__icon { flex: none; }
+.site-nav__icon-only .site-nav__icon { width: 20px; height: 20px; }
+.visually-hidden {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+
+@media (max-width: 900px) {
+  /* In the open small-screen menu, show the name again beside the icon. */
+  .site-nav__icon-only .visually-hidden { position: static; width: auto; height: auto; margin: 0; overflow: visible; clip: auto; }
+}
 
 .nav-toggle {
   display: inline-flex; align-items: center; gap: 0.5rem;

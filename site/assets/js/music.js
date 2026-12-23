@@ -1,4 +1,4 @@
-import "./shell.js?v=0.7.7";
+import "./shell.js?v=0.8.0";
 
 // Builds a player card per song from data/music.json. Each player is a
 // suno.com embed in a frame (the only other origin this site allows, on this

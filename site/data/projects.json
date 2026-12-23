@@ -73,7 +73,7 @@
       "tagline": "Strike a spark, prove what you know.",
       "mission": "A quiz builder and study terminal: a Python CLI plus a cyber-themed website with an Academy, a Terminal Lab, a SQL console and a quiz library.",
       "language": "Python + web",
-      "version": "1.19.0",
+      "version": "1.19.42",
       "category": "learning",
       "featured": true,
       "image": {
@@ -106,7 +106,7 @@
       "tagline": "Make the terminal a place you want to stay a while.",
       "mission": "A zero-dependency terminal toolkit for Python: flicker-free rendering, modern input, widgets, an app framework, a game engine and games.",
       "language": "Python",
-      "version": "0.14.0",
+      "version": "0.15.0",
       "category": "tools",
       "featured": false,
       "image": {
