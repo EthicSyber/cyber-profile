@@ -1,4 +1,4 @@
-import "./shell.js?v=0.10.1";
+import "./shell.js?v=0.10.2";
 
 // Builds a player card per song from data/music.json. Each player is a
 // suno.com embed in a frame (the only other origin this site allows, on this
@@ -173,6 +173,22 @@ function albumPlayer(album) {
   const note = el("p", "album-player__note");
   now.append(title, note);
 
+  // Collapse shrinks the album to a mini player: the song title, Previous,
+  // Next and a small Suno player (its play button still works). The frame
+  // stays where it is, so a song that's playing keeps playing.
+  const head = el("div", "album-player__head");
+  const size = el("button", "album-player__size", "Collapse");
+  size.type = "button";
+  size.setAttribute("aria-expanded", "true");
+  size.addEventListener("click", () => {
+    const album = box.closest(".album");
+    const compact = !album.classList.contains("album--compact");
+    album.classList.toggle("album--compact", compact);
+    size.textContent = compact ? "Expand" : "Collapse";
+    size.setAttribute("aria-expanded", String(!compact));
+  });
+  head.append(now, size);
+
   const frame = el("iframe", "song__player album-player__frame");
   frame.referrerPolicy = "strict-origin-when-cross-origin";
   frame.allow = "autoplay; encrypted-media";
@@ -226,7 +242,7 @@ function albumPlayer(album) {
   next.addEventListener("click", () => show(current + 1, true));
 
   const listHead = el("p", "album-player__list-head", "Songs in this album");
-  box.append(bar, now, frame, open, listHead, list);
+  box.append(head, bar, frame, open, listHead, list);
   show(0);
   return box;
 }

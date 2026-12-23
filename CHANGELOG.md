@@ -2,6 +2,12 @@
 
 ## [Unreleased]
 
+## [0.10.2] - 2026-12-23
+
+### Added
+
+- A Collapse button on each album's player shrinks the album to a mini player: the song title, Previous, Next, where you are ("2 of 10") and a small Suno player with its own play button. The song keeps playing while collapsed. Expand brings back the cover, story and song list.
+
 ## [0.10.1] - 2026-12-23
 
 ### Fixed
