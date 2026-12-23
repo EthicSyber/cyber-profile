@@ -2,6 +2,19 @@
 
 ## [Unreleased]
 
+## [0.10.1] - 2026-12-23
+
+### Fixed
+
+- Only one album plays at a time. Pressing play in one album's player, or using its Previous, Next or song list, stops any other album. Closing an album stops its song. A stopped album keeps its place in its track list.
+
+## [0.10.0] - 2026-12-23
+
+### Changed
+
+- Each album now has one player instead of a list of players. Previous and Next step through that album's songs only, the bar shows where you are (such as "3 of 10"), and the song list underneath jumps straight to any song. The current song is highlighted, with its own "Open on Suno" link.
+- Suno's embedded player doesn't tell the page when a song ends, so the player can't move to the next song by itself. Press play on each new song.
+
 ## [0.9.3] - 2026-12-23
 
 ### Changed

@@ -1,4 +1,4 @@
-import "./shell.js?v=0.9.3";
+import "./shell.js?v=0.10.1";
 
 // Builds a player card per song from data/music.json. Each player is a
 // suno.com embed in a frame (the only other origin this site allows, on this
@@ -73,6 +73,48 @@ function seriesBanner(banner) {
   return wrap;
 }
 
+// Only one Suno player plays at a time. Suno's frame takes no commands, so a
+// player is stopped by swapping its frame for a fresh copy of the same song.
+// A press of play inside a frame isn't visible to the page, but focus moving
+// into the frame is: the page loses focus and document.activeElement becomes
+// that frame. Using a player's own buttons counts too.
+const players = new Set();
+let activePlayer = null;
+
+function resetFrame(frame) {
+  const fresh = frame.cloneNode(false);
+  frame.replaceWith(fresh);
+  return fresh;
+}
+
+function activate(player) {
+  if (activePlayer === player) return;
+  for (const other of players) if (other !== player) other.stop();
+  activePlayer = player;
+}
+
+function playerForFrame(frame) {
+  for (const player of players) if (player.frame() === frame) return player;
+  return null;
+}
+
+// Focus can hop from one frame straight into another without the page
+// getting focus back, so watch activeElement while the page is blurred.
+let watching = 0;
+function watchFrames() {
+  const check = () => {
+    const player = playerForFrame(document.activeElement);
+    if (player) activate(player);
+  };
+  check();
+  clearInterval(watching);
+  watching = setInterval(() => {
+    if (document.hasFocus()) { clearInterval(watching); return; }
+    check();
+  }, 300);
+}
+window.addEventListener("blur", () => setTimeout(watchFrames, 0));
+
 function songCard(song) {
   const match = SONG_URL.exec(song.url);
   if (!match) return null;
@@ -86,6 +128,12 @@ function songCard(song) {
   frame.referrerPolicy = "strict-origin-when-cross-origin";
   frame.allow = "autoplay; encrypted-media";
   card.append(frame);
+  let current = frame;
+  const player = {
+    frame: () => current,
+    stop() { if (activePlayer === player) activePlayer = null; current = resetFrame(current); },
+  };
+  players.add(player);
 
   const body = el("div", "song__body");
   body.append(el("h2", "song__title", song.title));
@@ -99,6 +147,90 @@ function songCard(song) {
   return card;
 }
 
+// One player per album that steps through only that album's songs: previous
+// and next stay inside the album, and the track list jumps straight to a song.
+// Suno's embedded player doesn't tell the page when a song ends, so it can't
+// move on by itself, and a visitor presses play on each new song.
+function albumPlayer(album) {
+  const songs = (album.songs ?? [])
+    .map((song) => ({ song, match: SONG_URL.exec(song.url) }))
+    .filter((s) => s.match)
+    .map(({ song, match }) => ({ ...song, id: match[1] }));
+  if (!songs.length) return null;
+
+  const box = el("div", "album-player");
+  const bar = el("div", "album-player__bar");
+  const prev = el("button", "album-player__step", "\u2039 Previous");
+  prev.type = "button";
+  const count = el("span", "album-player__count");
+  const next = el("button", "album-player__step", "Next \u203a");
+  next.type = "button";
+  bar.append(prev, count, next);
+
+  const now = el("div", "album-player__now");
+  now.setAttribute("aria-live", "polite");
+  const title = el("h3", "album-player__title");
+  const note = el("p", "album-player__note");
+  now.append(title, note);
+
+  const frame = el("iframe", "song__player album-player__frame");
+  frame.referrerPolicy = "strict-origin-when-cross-origin";
+  frame.allow = "autoplay; encrypted-media";
+
+  const open = el("a", "chip", "Open on Suno");
+  open.rel = "noopener";
+
+  const list = el("ol", "album-player__list");
+  const items = songs.map((song, i) => {
+    const li = el("li");
+    const pick = el("button", "album-player__pick");
+    pick.type = "button";
+    pick.append(el("span", "album-player__num", String(i + 1).padStart(2, "0")), el("span", "", song.title));
+    pick.addEventListener("click", () => show(i, true));
+    li.append(pick);
+    list.append(li);
+    return pick;
+  });
+
+  let current = -1;
+  let liveFrame = frame;
+  const player = {
+    frame: () => liveFrame,
+    // Stopping keeps the album's place: the same song is reloaded, paused.
+    stop() { if (activePlayer === player) activePlayer = null; liveFrame = resetFrame(liveFrame); },
+  };
+  players.add(player);
+  box.stopPlayer = () => player.stop();
+
+  function show(i, byVisitor = false) {
+    if (i < 0 || i >= songs.length || i === current) return;
+    if (byVisitor) activate(player);
+    current = i;
+    const song = songs[i];
+    count.textContent = `${i + 1} of ${songs.length}`;
+    title.textContent = song.title;
+    note.textContent = song.note ?? "";
+    note.hidden = !song.note;
+    liveFrame.src = `https://suno.com/embed/${song.id}`;
+    liveFrame.title = `${song.title}, played on Suno`;
+    open.href = `https://suno.com/song/${song.id}`;
+    open.setAttribute("aria-label", `${song.title}: open on Suno`);
+    prev.disabled = i === 0;
+    next.disabled = i === songs.length - 1;
+    items.forEach((b, k) => {
+      if (k === i) b.setAttribute("aria-current", "true");
+      else b.removeAttribute("aria-current");
+    });
+  }
+  prev.addEventListener("click", () => show(current - 1, true));
+  next.addEventListener("click", () => show(current + 1, true));
+
+  const listHead = el("p", "album-player__list-head", "Songs in this album");
+  box.append(bar, now, frame, open, listHead, list);
+  show(0);
+  return box;
+}
+
 function emptyState(profile) {
   const p = el("p", "notice", "Songs are on their way. For now, listen to everything on ");
   const a = el("a", "", "Suno");
@@ -109,8 +241,8 @@ function emptyState(profile) {
 }
 
 // An album: a collapsible block with its title, an optional story line, a
-// link to the album on Suno, and a player per song. Players load only when
-// the album is opened, so a long page stays light.
+// link to the album on Suno, and one player for its songs. The player loads
+// only when the album is opened, so a long page stays light.
 function albumBlock(album, open) {
   if (!/^https:\/\/suno\.com\/[A-Za-z0-9@/_-]+$/.test(album.url)) return null;
   const details = el("details", "album");
@@ -155,18 +287,18 @@ function albumBlock(album, open) {
   details.append(inner);
 
   let built = false;
+  let player = null;
   const build = () => {
     if (built) return;
     built = true;
-    const songs = (album.songs ?? []).map(songCard).filter(Boolean);
-    if (songs.length) {
-      const grid = el("div", "song-grid");
-      grid.append(...songs);
-      inner.append(grid);
-    }
+    player = albumPlayer(album);
+    if (player) inner.append(player);
   };
   if (open) build();
-  details.addEventListener("toggle", () => { if (details.open) build(); });
+  details.addEventListener("toggle", () => {
+    if (details.open) build();
+    else if (player) player.stopPlayer();
+  });
   return details;
 }
 
