@@ -2,6 +2,39 @@
 
 ## [Unreleased]
 
+## [0.9.3] - 2026-12-23
+
+### Changed
+
+- The AgentX1009 banner is now the full 30-second loop: the start clip, then the end clip, then back to the start. The end clip runs whole and flows straight back into the start. The only edit is six frames (a quarter of a second) cut from the end of the start clip, where it jumped to a wide shot before the end clip picks up the close-up. It's muted and 2.6 MB.
+- New file names (`agentx1009-loop.*`); the 0.9.2 video and still are removed.
+
+## [0.9.2] - 2026-12-23
+
+### Changed
+
+- A better AgentX1009 banner video: the red-star panel glitches out, the camera moves in as her watch projects the hologram eyes, then it loops back to the start. The quick cut to a wide shot in the last third of a second is trimmed, and the close-up fades back into the opening, so the loop has no jump. It's muted and 1.3 MB, down from 18 MB.
+- New file names (`agentx1009-banner.*`) so browsers can't show the old video from their cache. The 0.9.1 video and still are removed.
+
+## [0.9.1] - 2026-12-23
+
+### Changed
+
+- AgentX1009's banner is now my own video in place of the built-in animation: the red-star panel flickers in, her watch projects the hologram eyes, and it pulls back to her. It plays muted on a seamless loop (the end fades into the start), at 1.3 MB instead of 17 MB.
+- A Pause button on the banner stops the video. Visitors with reduced motion turned on get a still picture and the video isn't downloaded at all.
+
+### Removed
+
+- The 0.9.0 animation layers (panel, base and eye pictures).
+
+## [0.9.0] - 2026-12-23
+
+### Added
+
+- AgentX1009's banner moves. Her red-star ID panel builds itself in like a digital transmission, with a scan line and a flicker, and then glitches now and then. Her watching eyes no longer cluster beside her: six of them glow, blink and fade at their own pace across the dark between the panel and her. She herself is unchanged.
+- Visitors who turn on reduced motion get a still picture with the panel and eyes in place. A check makes sure a moving banner always has that still version.
+- Series banners can carry `motion` layers in `music.json`: a base picture, a panel that builds in, and eye positions as percentages.
+
 ## [0.8.0] - 2026-12-23
 
 ### Added

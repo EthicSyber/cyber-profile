@@ -1,5 +1,5 @@
-import "./shell.js?v=0.8.0";
-import { CATEGORY_LABELS, loadProjects, renderCards, renderError } from "./cards.js?v=0.8.0";
+import "./shell.js?v=0.9.3";
+import { CATEGORY_LABELS, loadProjects, renderCards, renderError } from "./cards.js?v=0.9.3";
 
 const grid = document.querySelector('[data-projects="all"]');
 const filters = document.querySelector("[data-filters]");

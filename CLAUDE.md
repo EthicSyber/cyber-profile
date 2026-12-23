@@ -21,7 +21,7 @@ python3 -m http.server 8000 -d site       # preview (fetch needs a server; file:
 | `site/assets/js/cards.js` | loads `data/projects.json` and builds cards with DOM calls |
 | `site/assets/js/home.js`, `projects.js` | one module per page that needs more than the shell |
 | `site/assets/js/music.js` | builds the Music page from `data/music.json`: series themes and banners, albums, Suno players |
-| `site/assets/music/` | album covers and series banners |
+| `site/assets/music/` | album covers and series banners; AgentX1009's banner is a still (`agentx1009-loop.jpg`, the poster and the reduced-motion version) plus a muted looping video (`agentx1009-loop.mp4`, H.264, no audio track, under 4 MB, tested) |
 | `site/data/music.json` | Suno profile, story series (each with albums of songs, `https://suno.com/song/<id>`) and single songs, format `cyber-profile.music/1` |
 | `site/data/projects.json` | every project card, format `cyber-profile.projects/1` |
 | `site/assets/projects/` | one banner image per project card |
@@ -34,6 +34,8 @@ python3 -m http.server 8000 -d site       # preview (fetch needs a server; file:
 **One menu everywhere.** Every page except `404.html` has the same header (Home `./`, Projects, My Story, Music, Legacy, then Books (the raven-dove site) and GitHub as outside links; on wide screens GitHub shows only its icon, with the name kept for screen readers) with `aria-current="page"` on its own entry and the hidden `.nav-toggle` button. A new page must be added to `CURRENT` in `tests/test_site.py`.
 
 **Nothing from other origins.** No CDNs, web fonts, analytics or embeds. Every page carries exactly the CSP in `tests/test_site.py`. The one approved exception (2026-12-22) is Suno players on `music.html`: that page adds `frame-src https://suno.com`, and only `music.js` builds frames. Every song card keeps a plain Suno link in case the player doesn't load. No inline scripts, `<style>`, `style=` or `on*=` attributes.
+
+**Motion.** Anything that moves must have a still version under `prefers-reduced-motion: reduce` (tested for banners). Videos are muted, `aria-hidden`, have a Pause button, and are not loaded at all under reduced motion; the still image carries the alt text.
 
 **No HTML strings in JavaScript.** Build DOM with `createElement` and `textContent`; `innerHTML`, `insertAdjacentHTML` and `eval` are refused by the tests.
 

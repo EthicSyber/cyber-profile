@@ -190,8 +190,19 @@ class TestMusic(unittest.TestCase):
                     self.assertGreaterEqual(contrast(theme[key], theme["surface"]), 4.5, f"{key} on surface")
                 self.assertGreaterEqual(contrast("#05060a", theme["accent"]), 4.5, "dark text on accent")
             if "banner" in series:
-                self.assertEqual(set(series["banner"]), {"src", "alt"})
-                self.assertTrue((SITE / series["banner"]["src"]).is_file())
+                banner = series["banner"]
+                self.assertLessEqual({"src", "alt"}, set(banner))
+                self.assertLessEqual(set(banner), {"src", "alt", "video"})
+                self.assertTrue((SITE / banner["src"]).is_file())
+                self.assertTrue(banner["alt"].strip())
+                if "video" in banner:
+                    self.assertRegex(banner["video"], r"^assets/music/[a-z0-9-]+\.mp4$")
+                    video = SITE / banner["video"]
+                    self.assertTrue(video.is_file(), banner["video"])
+                    self.assertLess(video.stat().st_size, 4_000_000, "keep banner videos small")
+                    css = (SITE / "assets/css/site.css").read_text(encoding="utf-8")
+                    self.assertRegex(css, r"prefers-reduced-motion: reduce\)\s*\{\s*\.series__banner-video",
+                                     "moving banners need a still version for reduced motion")
             self.assertTrue(series["title"].strip())
             yield from series["albums"]
 

@@ -12,8 +12,9 @@
         "ink": "#f4f1ec"
       },
       "banner": {
-        "src": "assets/music/agent-x1-banner.jpg",
-        "alt": "AgentX1009: a white-haired agent in a white trench coat and orange smart glasses holds a glowing plasma pistol, beside an ID panel with a red star"
+        "src": "assets/music/agentx1009-loop.jpg",
+        "alt": "AgentX1009: a white-haired agent in a white trench coat and orange smart glasses holds a glowing plasma pistol, beside an ID panel with a red star",
+        "video": "assets/music/agentx1009-loop.mp4"
       },
       "albums": [
         {

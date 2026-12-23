@@ -1,4 +1,4 @@
-import "./shell.js?v=0.8.0";
+import "./shell.js?v=0.9.3";
 
 // Builds a player card per song from data/music.json. Each player is a
 // suno.com embed in a frame (the only other origin this site allows, on this
@@ -11,6 +11,66 @@ function el(tag, className, text) {
   if (className) node.className = className;
   if (text !== undefined) node.textContent = text;
   return node;
+}
+
+const MUSIC_IMG = /^assets\/music\/[a-z0-9-]+\.(jpg|png|webp)$/;
+const MUSIC_VIDEO = /^assets\/music\/[a-z0-9-]+\.mp4$/;
+const REDUCED_MOTION = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+// A series banner: a still picture, plus an optional muted, looping video on
+// top. The still carries the alt text and is what reduced-motion visitors get
+// (the video isn't even downloaded for them). A button pauses the video.
+function seriesBanner(banner) {
+  const wrap = el("div", "series__banner");
+  const still = el("img", "series__banner-still");
+  still.src = banner.src;
+  still.alt = banner.alt;
+  still.width = 1280;
+  still.height = 732;
+  wrap.append(still);
+
+  if (!MUSIC_VIDEO.test(banner.video ?? "") || REDUCED_MOTION.matches) return wrap;
+
+  const video = el("video", "series__banner-video");
+  video.muted = true;
+  video.defaultMuted = true;
+  video.loop = true;
+  video.playsInline = true;
+  video.autoplay = true;
+  video.preload = "auto";
+  video.poster = banner.src;
+  video.setAttribute("aria-hidden", "true");
+  video.src = banner.video;
+  video.addEventListener("playing", () => wrap.classList.add("is-playing"));
+
+  const toggle = el("button", "series__banner-toggle", "Pause");
+  toggle.type = "button";
+  toggle.setAttribute("aria-label", "Pause the banner animation");
+  toggle.addEventListener("click", () => {
+    if (video.paused) {
+      video.play().catch(() => {});
+      toggle.textContent = "Pause";
+      toggle.setAttribute("aria-label", "Pause the banner animation");
+    } else {
+      video.pause();
+      toggle.textContent = "Play";
+      toggle.setAttribute("aria-label", "Play the banner animation");
+    }
+  });
+
+  // If the visitor turns on reduced motion while here, stop and show the still.
+  REDUCED_MOTION.addEventListener("change", () => {
+    if (REDUCED_MOTION.matches) {
+      video.pause();
+      video.remove();
+      toggle.remove();
+      wrap.classList.remove("is-playing");
+    }
+  });
+
+  wrap.append(video, toggle);
+  video.play().catch(() => {});
+  return wrap;
 }
 
 function songCard(song) {
@@ -126,13 +186,8 @@ function applySeriesTheme(section, theme) {
 function seriesSection(series, isFirst) {
   const section = el("section", "series");
   applySeriesTheme(section, series.theme);
-  if (series.banner && /^assets\/music\/[a-z0-9-]+\.(jpg|png|webp)$/.test(series.banner.src)) {
-    const img = el("img", "series__banner");
-    img.src = series.banner.src;
-    img.alt = series.banner.alt;
-    img.width = 1600;
-    img.height = 893;
-    section.append(img);
+  if (series.banner && MUSIC_IMG.test(series.banner.src)) {
+    section.append(seriesBanner(series.banner));
   }
   const title = el("h2", "series__title");
   if (series.theme) title.append(el("span", "series__mark", "\u2605"));
