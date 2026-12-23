@@ -164,6 +164,43 @@
           "url": "https://ethicsyber.github.io/raven-dove/"
         }
       ]
+    },
+    {
+      "id": "aleftav",
+      "name": "Aleftav",
+      "tagline": "Read and study the Bible in Hebrew, Aramaic and Greek.",
+      "mission": "The whole Bible, Genesis to Revelation, in the original languages beside the BSB, KJV and YLT, with transliteration and every word explained. Offered to the glory of God.",
+      "language": "Python + web",
+      "version": "0.1.6",
+      "category": "faith",
+      "featured": false,
+      "image": {
+        "src": "assets/projects/aleftav.jpg",
+        "alt": "Aleftav banner: a golden menorah beside the name Aleftav and the Hebrew letters alef and tav"
+      },
+      "theme": {
+        "accent": "#ddb863",
+        "accent2": "#a6bbee",
+        "surface": "#0e1424"
+      },
+      "links": [
+        {
+          "kind": "github",
+          "url": "https://github.com/EthicSyber/aleftav"
+        },
+        {
+          "kind": "pypi",
+          "url": "https://pypi.org/project/aleftav/"
+        },
+        {
+          "kind": "website",
+          "url": "https://ethicsyber.github.io/aleftav/"
+        },
+        {
+          "kind": "docs",
+          "url": "https://ethicsyber.github.io/aleftav/docs/"
+        }
+      ]
     }
   ]
 }

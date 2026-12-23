@@ -2,6 +2,13 @@
 
 ## [Unreleased]
 
+## [0.11.0] - 2026-12-23
+
+### Added
+
+- A card for Aleftav, my Bible project: the whole Bible in Hebrew, Aramaic and Greek beside the BSB, KJV and YLT. It wears Aleftav's own gold and tekhelet blue on night blue with its menorah banner, and links the website, docs, PyPI and GitHub. Its version updates itself from PyPI like the others.
+- A Faith filter on Projects, and a Docs link type for cards.
+
 ## [0.10.2] - 2026-12-23
 
 ### Added

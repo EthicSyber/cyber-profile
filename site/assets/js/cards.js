@@ -7,6 +7,7 @@ const LINK_LABELS = {
   crates: "crates.io",
   website: "Website",
   demo: "Try it",
+  docs: "Docs",
 };
 
 const CATEGORY_LABELS = {
@@ -15,6 +16,7 @@ const CATEGORY_LABELS = {
   tools: "Tools",
   learning: "Learning",
   writing: "Writing",
+  faith: "Faith",
 };
 
 export async function loadProjects(url = "data/projects.json") {

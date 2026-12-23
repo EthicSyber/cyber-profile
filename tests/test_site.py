@@ -28,8 +28,8 @@ PAGE_CSP = {
 }
 NO_MENU = {"404.html"}
 
-LINK_KINDS = {"github", "pypi", "crates", "website", "demo"}
-CATEGORIES = {"security", "systems", "tools", "learning", "writing"}
+LINK_KINDS = {"github", "pypi", "crates", "website", "demo", "docs"}
+CATEGORIES = {"security", "systems", "tools", "learning", "writing", "faith"}
 PROJECT_KEYS = {"id", "name", "tagline", "mission", "language", "category", "featured", "image", "theme", "links"}
 OPTIONAL_PROJECT_KEYS = {"version"}
 THEME_KEYS = {"accent", "accent2", "surface"}

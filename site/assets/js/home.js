@@ -1,5 +1,5 @@
-import "./shell.js?v=0.10.2";
-import { loadProjects, renderCards, renderError } from "./cards.js?v=0.10.2";
+import "./shell.js?v=0.11.0";
+import { loadProjects, renderCards, renderError } from "./cards.js?v=0.11.0";
 
 const grid = document.querySelector('[data-projects="featured"]');
 
