@@ -34,8 +34,9 @@ def fetch(url):
 def from_changelog(text):
     """The first released version heading, skipping Unreleased."""
     for line in text.splitlines():
-        m = HEADING.match(line.strip())
-        if m:
+        line = line.strip()
+        m = HEADING.match(line)
+        if m and "unreleased" not in line.lower():
             return m.group(1)
     return None
 

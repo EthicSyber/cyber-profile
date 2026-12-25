@@ -45,6 +45,9 @@ class TestChangelog(unittest.TestCase):
     def test_v_prefix(self):
         self.assertEqual(uv.from_changelog("## v1.19.42"), "1.19.42")
 
+    def test_skips_unreleased_version(self):
+        self.assertEqual(uv.from_changelog("## 0.36.1 (unreleased)\n## 0.36.0 (2026-12-24)"), "0.36.0")
+
     def test_none(self):
         self.assertIsNone(uv.from_changelog("# Changelog\n\n## Unreleased\n"))
 

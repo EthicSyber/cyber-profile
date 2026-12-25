@@ -2,6 +2,17 @@
 
 ## [Unreleased]
 
+## [0.12.0] - 2026-12-25
+
+### Added
+
+- A card for brightkiln, my game and media crafting engine in Rust (reachable from Rust, C and Python), in its own flame blue and ember orange with its kiln banner. It links the website and GitHub; it has no PyPI package or separate docs page yet.
+- Card versions refreshed: sparkquill 1.25.51, hearthglyph 0.17.0, Aleftav 0.1.7.
+
+### Fixed
+
+- The automatic version lookup skips a changelog heading marked "unreleased", so brightkiln shows its released 0.36.0, not the 0.36.1 still in progress.
+
 ## [0.11.0] - 2026-12-23
 
 ### Added

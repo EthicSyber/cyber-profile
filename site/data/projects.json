@@ -73,7 +73,7 @@
       "tagline": "Strike a spark, prove what you know.",
       "mission": "A quiz builder and study terminal: a Python CLI plus a cyber-themed website with an Academy, a Terminal Lab, a SQL console and a quiz library.",
       "language": "Python + web",
-      "version": "1.19.42",
+      "version": "1.25.52",
       "category": "learning",
       "featured": true,
       "image": {
@@ -106,7 +106,7 @@
       "tagline": "Make the terminal a place you want to stay a while.",
       "mission": "A zero-dependency terminal toolkit for Python: flicker-free rendering, modern input, widgets, an app framework, a game engine and games.",
       "language": "Python",
-      "version": "0.15.0",
+      "version": "0.17.0",
       "category": "tools",
       "featured": false,
       "image": {
@@ -171,7 +171,7 @@
       "tagline": "Read and study the Bible in Hebrew, Aramaic and Greek.",
       "mission": "The whole Bible, Genesis to Revelation, in the original languages beside the BSB, KJV and YLT, with transliteration and every word explained. Offered to the glory of God.",
       "language": "Python + web",
-      "version": "0.1.6",
+      "version": "0.1.7",
       "category": "faith",
       "featured": false,
       "image": {
@@ -199,6 +199,35 @@
         {
           "kind": "docs",
           "url": "https://ethicsyber.github.io/aleftav/docs/"
+        }
+      ]
+    },
+    {
+      "id": "brightkiln",
+      "name": "brightkiln",
+      "tagline": "Raw material, forged from the kiln.",
+      "mission": "A game and media crafting engine written in Rust, in-house, and reachable from Rust, C and Python: drawing, windows and input, 2D game systems, text, UI, an ECS, images, an image editor and sound.",
+      "language": "Rust + C + Python",
+      "version": "0.36.0",
+      "category": "systems",
+      "featured": false,
+      "image": {
+        "src": "assets/projects/brightkiln.jpg",
+        "alt": "brightkiln banner: a blue and orange flame inside a white hexagonal kiln, beside the words Game & Media Crafting Engine"
+      },
+      "theme": {
+        "accent": "#35bdf2",
+        "accent2": "#ff934d",
+        "surface": "#20232e"
+      },
+      "links": [
+        {
+          "kind": "github",
+          "url": "https://github.com/EthicSyber/brightkiln"
+        },
+        {
+          "kind": "website",
+          "url": "https://ethicsyber.github.io/brightkiln/"
         }
       ]
     }
